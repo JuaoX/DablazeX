@@ -2,36 +2,36 @@
 
 Production is hosted for free on **Cloudflare Pages** and published at:
 
-> **https://jdablazex.com** (Pages subdomain: **https://jdablazex.pages.dev**)
+> **https://jdablazex.com** (Pages subdomain: **https://dablazex.pages.dev**)
 
-The Pages project name is `jdablazex`, the `jdablazex.pages.dev` subdomain is derived from it, so the project must be created with exactly that name (see step 2).
+The Pages project name is `dablazex`, the `dablazex.pages.dev` subdomain is derived from it, so the project must be created with exactly that name (see step 2).
 
 ## Option A: Git integration (recommended, zero secrets)
 
 1. Push this repository to GitHub (`main` branch).
-2. In the Cloudflare dashboard (<https://dash.cloudflare.com> → *Workers & Pages* → *Create* → *Pages* → *Connect to Git*), sign in **with GitHub** using the same account that owns this repository and authorize the `jdablazex` repo.
+2. In the Cloudflare dashboard (<https://dash.cloudflare.com> → *Workers & Pages* → *Create* → *Pages* → *Connect to Git*), sign in **with GitHub** using the same account that owns this repository and authorize the `DablazeX` repo.
 3. Create the project with these settings:
 
    | Setting | Value |
    |---------|-------|
-   | Project name | `jdablazex` |
+   | Project name | `dablazex` |
    | Production branch | `main` |
    | Framework preset | None |
    | Build command | *(leave empty)* |
    | Build output directory | `/` |
 
-4. Deploy. Every push to `main` becomes a production deployment; branches/PRs get preview subdomains (`<branch>.jdablazex.pages.dev`).
+4. Deploy. Every push to `main` becomes a production deployment; branches/PRs get preview subdomains (`<branch>.dablazex.pages.dev`).
 5. Verify `https://jdablazex.com` returns 200 and the hero, games, pricing and studio pages render in light and dark themes.
 
 ## Option B: Wrangler CLI (same project, manual deploys)
 
 ```bash
 npx wrangler login            # one-time, same Cloudflare account
-npx wrangler pages project create jdablazex --production-branch main
-npx wrangler pages deploy . --project-name jdablazex
+npx wrangler pages project create dablazex --production-branch main
+npx wrangler pages deploy . --project-name dablazex
 ```
 
-`wrangler.toml` at the repository root already pins `name = "jdablazex"` and `pages_build_output_dir = "."`.
+`wrangler.toml` at the repository root already pins `name = "dablazex"` and `pages_build_output_dir = "."`.
 
 ## Configuration in this repo
 
@@ -46,12 +46,12 @@ npx wrangler pages deploy . --project-name jdablazex
 
 ## Routes
 
-The site is a single page (`index.html` at the root → `https://jdablazex.pages.dev/`). Legacy routes redirect to `/` via `_redirects`.
+The site is a single page (`index.html` at the root → `https://dablazex.pages.dev/`). Legacy routes redirect to `/` via `_redirects`.
 
 ## Custom domain
 
-Cloudflare dashboard → Pages project `jdablazex` → *Custom domains* → *Set up a custom domain*. Canonical URLs, `sitemap.xml` and Open Graph tags point at `https://jdablazex.pages.dev`; update them together if a custom domain is connected later.
+Cloudflare dashboard → Pages project `dablazex` → *Custom domains* → *Set up a custom domain*. Canonical URLs, `sitemap.xml` and Open Graph tags point at `https://dablazex.pages.dev`; update them together if a custom domain is connected later.
 
 ## Rollback
 
-Dashboard → *Workers & Pages* → `jdablazex` → *Deployments* → pick the previous deployment → *Rollback*. The previous build is restored instantly; no git operation needed.
+Dashboard → *Workers & Pages* → `dablazex` → *Deployments* → pick the previous deployment → *Rollback*. The previous build is restored instantly; no git operation needed.

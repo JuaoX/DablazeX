@@ -1,6 +1,6 @@
 # Cloudflare Pages: DablazeX (free static hosting)
 # Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
-name = "jdablazex"
+name = "dablazex"
 pages_build_output_dir = "."
 compatibility_date = "2026-01-01"
 

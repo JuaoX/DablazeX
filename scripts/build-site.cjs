@@ -45,17 +45,17 @@ const html = `<!DOCTYPE html>
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)"/>
 <title>DablazeX</title>
 <meta name="description" content="Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa."/>
-<link rel="canonical" href="https://jdablazex.pages.dev/"/>
+<link rel="canonical" href="https://dablazex.pages.dev/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="DablazeX"/>
 <meta property="og:title" content="DablazeX: Uma nova forma de viver de lives"/>
 <meta property="og:description" content="Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa."/>
-<meta property="og:url" content="https://jdablazex.pages.dev/"/>
-<meta property="og:image" content="https://jdablazex.pages.dev/assets/logo/og-tile.png"/>
+<meta property="og:url" content="https://dablazex.pages.dev/"/>
+<meta property="og:image" content="https://dablazex.pages.dev/assets/logo/og-tile.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="DablazeX: Uma nova forma de viver de lives"/>
 <meta name="twitter:description" content="Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa."/>
-<meta name="twitter:image" content="https://jdablazex.pages.dev/assets/logo/og-tile.png"/>
+<meta name="twitter:image" content="https://dablazex.pages.dev/assets/logo/og-tile.png"/>
 <link rel="icon" type="image/png" href="/assets/logo/favicon-64.png"/>
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>

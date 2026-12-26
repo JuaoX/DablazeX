@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Larger top-menu type and buttons; hero keeps a single catalog CTA
 - Repository pages, folders and metadata standardized in English
 - Brand shortened to DablazeX across the site, logo artwork and repository metadata
+- Pages domain moved to dablazex.pages.dev (Cloudflare project renamed to match)
 
 ### Removed
 

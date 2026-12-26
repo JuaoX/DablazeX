@@ -12,7 +12,7 @@
 Interactive games for TikTok. Your audience comments, likes and sends gifts.</p>
 
 <p align="center">
-  <a href="https://jdablazex.pages.dev"><img src="https://img.shields.io/website?url=https%3A%2F%2Fjdablazex.pages.dev&label=jdablazex.pages.dev&logo=cloudflare&logoColor=white&color=brightgreen" alt="Live site"></a>
+  <a href="https://dablazex.pages.dev"><img src="https://img.shields.io/website?url=https%3A%2F%2Fdablazex.pages.dev&label=dablazex.pages.dev&logo=cloudflare&logoColor=white&color=brightgreen" alt="Live site"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/HTML5-%23E34F26?logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-%231572B6?logo=css3&logoColor=white" alt="CSS3">
@@ -56,7 +56,7 @@ node scripts/verify-links.cjs    # CI check
 
 ## Deploy
 
-Cloudflare Pages (`jdablazex` project → jdablazex.pages.dev), connected to `main`, push = production deploy. Legacy URLs redirect to `/` (see `_redirects`). Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Cloudflare Pages (`jdablazex` project → dablazex.pages.dev), connected to `main`, push = production deploy. Legacy URLs redirect to `/` (see `_redirects`). Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Contributing
 
