@@ -1,4 +1,4 @@
-/* J. DablazeX — single-page interactions: theme, reveal, hero canvas/orbit, snow, mobile nav. */
+/* J. DablazeX — single-page interactions: theme, intro choreography, reveals, mobile nav, snow. */
 (function () {
   'use strict';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-rm');
@@ -6,7 +6,87 @@
   function $(s, c) { return (c || document).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
 
-  /* theme */
+  /* --------------------------------------------------------------------------
+     Shared intro clock: drives the hero reveal, navbar stagger, scrim and
+     the WebGL scene. Any early scroll, click or key press fast-forwards it.
+     -------------------------------------------------------------------------- */
+  var intro = { t: 0, scale: 1, done: false, cardsAt: 1, copyAt: 1.05, instrAt: 0.7, ffScale: 4 };
+  window.JDIntro = intro;
+
+  (function introChoreography() {
+    var navItems = $$('#site-nav > div.flex > *');
+    var heroScope = $('#inicio') || document;
+    var heroCopy = $$('[data-reveal-group] [data-reveal]', heroScope);
+    var scrim = $('[data-hero-scrim]');
+
+    function showNav() {
+      navItems.forEach(function (el) { el.classList.add('is-revealed'); });
+    }
+    function showCopy() {
+      heroCopy.forEach(function (el) { el.classList.add('is-revealed'); });
+    }
+    function setScrim() {
+      if (!scrim) return;
+      var v = Math.max(0, Math.min(1, (intro.t - intro.cardsAt) / 0.9));
+      scrim.style.opacity = String(v);
+    }
+
+    if (RM) {
+      intro.t = 999;
+      intro.done = true;
+      showNav();
+      showCopy();
+      if (scrim) scrim.style.opacity = '1';
+      return;
+    }
+
+    setScrim();
+    var navShown = false;
+    var copyShown = false;
+    var introEnd = intro.cardsAt + 4 + 0.5; /* wave, flare and copy are all at rest by 5.5s */
+    var evs = [
+      ['wheel', { passive: true }],
+      ['pointerdown', { passive: true }],
+      ['keydown', false],
+      ['touchstart', { passive: true }]
+    ];
+    function fastForward() {
+      if (intro.done || intro.scale >= intro.ffScale) return;
+      intro.scale = intro.ffScale;
+      root.classList.add('intro-ff');
+    }
+    function stopFastForward() {
+      evs.forEach(function (e) { window.removeEventListener(e[0], fastForward, e[1] || false); });
+    }
+    evs.forEach(function (e) { window.addEventListener(e[0], fastForward, e[1] || false); });
+
+    var last = 0;
+    function tick(now) {
+      if (!last) last = now;
+      var dt = Math.min(Math.max(0, now - last), 100);
+      last = now;
+      intro.t += (dt / 1000) * intro.scale;
+      setScrim();
+      if (!navShown && intro.t >= intro.instrAt) {
+        navShown = true;
+        showNav();
+      }
+      if (!copyShown && intro.t >= intro.copyAt) {
+        copyShown = true;
+        showCopy();
+      }
+      if (!intro.done && intro.t > intro.cardsAt + 3) {
+        intro.done = true;
+        stopFastForward();
+      }
+      if (intro.t < introEnd) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* --------------------------------------------------------------------------
+     Theme
+     -------------------------------------------------------------------------- */
   var MOON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-moon h-4 w-4" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
   var SUN = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-sun h-4 w-4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
   function isDark() {
@@ -36,13 +116,18 @@
     if (mq.addEventListener) mq.addEventListener('change', onScheme);
   }
 
-  /* scroll reveal + draw choreography */
-  var revealEls = $$('[data-reveal]'), drawEls = $$('[data-draw-rule],[data-draw-tick]');
+  /* --------------------------------------------------------------------------
+     Scroll reveal + draw choreography (hero copy is handled by the intro clock)
+     -------------------------------------------------------------------------- */
+  var allReveal = $$('[data-reveal]');
+  var revealEls = allReveal.filter(function (el) { return !el.closest('[data-reveal-group]'); });
+  var drawEls = $$('[data-draw-rule],[data-draw-tick]');
   function revealAll() {
-    revealEls.forEach(function (el) { el.classList.add('is-revealed'); });
+    allReveal.forEach(function (el) { el.classList.add('is-revealed'); });
     drawEls.forEach(function (el) { el.classList.add('is-drawn'); });
   }
-  if ('IntersectionObserver' in window && !RM) {
+  if (RM) revealAll();
+  else if ('IntersectionObserver' in window && !RM) {
     var revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-revealed'); revealIO.unobserve(en.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
@@ -53,12 +138,16 @@
     drawEls.forEach(function (el) { drawIO.observe(el); });
     window.addEventListener('load', function () {
       setTimeout(function () {
-        $$('[data-reveal]', $('#inicio') || document).forEach(function (el) { el.classList.add('is-revealed'); });
+        $$('[data-reveal]', $('#inicio') || document).forEach(function (el) {
+          if (!el.closest('[data-reveal-group]')) el.classList.add('is-revealed');
+        });
       }, 350);
     });
   } else revealAll();
 
-  /* mobile nav */
+  /* --------------------------------------------------------------------------
+     Mobile navigation
+     -------------------------------------------------------------------------- */
   var mBtn = $('[data-mobile-toggle]'), mNav = $('#mobile-nav');
   if (mBtn && mNav) {
     var MENU = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>';
@@ -82,61 +171,9 @@
     }
   }
 
-  /* hero canvas particles */
-  var COLORS = ['#7c5cff', '#ff3d81', '#ffb020', '#2f7bf5', '#e5484d', '#ff7a1a', '#12b5cb', '#2ebd5c', '#f5c518', '#9b5cff', '#0ca678', '#38bdf8'];
-  var stage = $('[data-hero-stage]');
-  if (stage) stage.classList.add('is-ready');
-  $$('[data-hero-canvas]').forEach(function (canvas) {
-    var ctx = canvas.getContext('2d'), W = 0, H = 0, parts = [], raf = null, running = false;
-    function resize() {
-      var r = canvas.parentElement.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = r.width; H = r.height;
-      canvas.width = Math.max(2, W * dpr); canvas.height = Math.max(2, H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function seed() {
-      parts = [];
-      var n = Math.min(90, Math.floor(W * H / 16000));
-      for (var i = 0; i < n; i++) parts.push({
-        x: Math.random() * W, y: Math.random() * H,
-        r: 1 + Math.random() * 2.6, s: 0.12 + Math.random() * 0.5,
-        drift: (Math.random() - 0.5) * 0.25, c: COLORS[i % COLORS.length],
-        a: 0.25 + Math.random() * 0.55, ph: Math.random() * 6.28
-      });
-    }
-    function tick(t) {
-      if (!running) return;
-      ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = isDark() ? 'rgba(255,255,255,0.045)' : 'rgba(16,16,20,0.05)';
-      ctx.lineWidth = 1;
-      var step = Math.max(48, Math.floor(W / 14));
-      for (var x = step; x < W; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-      parts.forEach(function (p) {
-        p.y -= p.s; p.x += p.drift + Math.sin(t / 1600 + p.ph) * 0.15;
-        if (p.y < -6) { p.y = H + 6; p.x = Math.random() * W; }
-        if (p.x < -6) p.x = W + 6; if (p.x > W + 6) p.x = -6;
-        ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-      });
-      ctx.globalAlpha = 1;
-      raf = requestAnimationFrame(tick);
-    }
-    function start() { if (running || RM) return; running = true; raf = requestAnimationFrame(tick); }
-    function stop() { running = false; if (raf) cancelAnimationFrame(raf); }
-    resize(); seed();
-    if (window.ResizeObserver) new ResizeObserver(function () { resize(); seed(); }).observe(canvas.parentElement);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) start(); else stop(); }); }, { threshold: 0.02 }).observe(canvas);
-    } else start();
-    if (RM) {
-      ctx.clearRect(0, 0, W, H);
-      parts.forEach(function (p) { ctx.globalAlpha = p.a; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); });
-      ctx.globalAlpha = 1;
-    }
-  });
-
-  /* gutter snowfall */
+  /* --------------------------------------------------------------------------
+     Gutter snowfall
+     -------------------------------------------------------------------------- */
   if (!RM) $$('[data-snow-gutter]').forEach(function (g) {
     var frag = document.createDocumentFragment();
     for (var i = 0; i < 22; i++) {

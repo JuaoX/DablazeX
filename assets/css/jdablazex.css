@@ -124,6 +124,9 @@ html.js [data-draw-tick].is-drawn {
   html.js [data-reveal]:not(.is-revealed) { opacity: 1; visibility: visible; transform: none; filter: none; }
   html.js [data-draw-rule] { transform: none; }
   html.js [data-draw-tick] { opacity: 1; transform: none; }
+  html.js #site-nav > div.flex > * { opacity: 1; visibility: visible; transform: none; transition: none; }
+  html.js .jd-hero [data-reveal] { opacity: 1; visibility: visible; transform: none; filter: none; transition: none; }
+  [data-hero-scrim] { opacity: 1 !important; }
 }
 
 /* --------------------------------------------------------------------------
@@ -132,6 +135,25 @@ html.js [data-draw-tick].is-drawn {
 #site-nav { z-index: 50; }
 #site-nav .hud-label { font-size: 13px; }
 #site-nav [data-cta] { font-size: 13px; }
+/* Intro stagger for the two navbar groups */
+html.js #site-nav > div.flex > * {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+}
+html.js #site-nav > div.flex > *:nth-child(2) { --nav-d: 80ms; }
+html.js #site-nav > div.flex > *.is-revealed {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) var(--nav-d, 0ms),
+    transform 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) var(--nav-d, 0ms);
+}
+html.intro-ff #site-nav > div.flex > *.is-revealed {
+  transition-duration: 0.125s;
+  transition-delay: 0ms;
+}
 .jd-navlogo img { height: 24px; width: auto; max-width: none; }
 .jd-navlogo { padding-left: 18px; padding-right: 18px; }
 .jd-navlogo .jd-navlogo-stack { position: relative; flex: none; display: block; height: 24px; aspect-ratio: 1080 / 139; }
@@ -171,14 +193,49 @@ html.js [data-draw-tick].is-drawn {
 .jd-hero-stage {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 1.1s ease 0.05s;
 }
-.jd-hero-stage.is-ready { opacity: 1; }
-.jd-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.jd-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.jd-hero-stage [data-hero-label] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  margin: 0;
+  padding: 4px 8px;
+  background: var(--invert-bg);
+  color: var(--invert-fg);
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  user-select: none;
+  transform: translate(-50%, -50%);
+}
+[data-hero-scrim] { pointer-events: none; }
 .jd-hero-cta-row { pointer-events: none; }
 .jd-hero-cta-row a, .jd-hero-copy a, .jd-hero .pointer-events-auto { pointer-events: auto; }
+
+/* Hero copy reveal (power3.out, 0.9s, 80ms stagger driven by the intro clock) */
+html.js .jd-hero [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(28px);
+  filter: blur(8px);
+}
+html.js .jd-hero [data-reveal].is-revealed {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: blur(0px);
+  transition:
+    opacity 0.9s cubic-bezier(0.165, 0.84, 0.44, 1) var(--rd, 0ms),
+    transform 0.9s cubic-bezier(0.165, 0.84, 0.44, 1) var(--rd, 0ms),
+    filter 0.9s cubic-bezier(0.165, 0.84, 0.44, 1) var(--rd, 0ms);
+}
+html.intro-ff .jd-hero [data-reveal].is-revealed {
+  transition-duration: 0.225s;
+  transition-delay: 0ms;
+}
 
 /* --------------------------------------------------------------------------
    Generic page / section helpers

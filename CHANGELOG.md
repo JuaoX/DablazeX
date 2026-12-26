@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Animated WebGL hero: floating tiles riding spiral ribbons with a rolling intro wave, pointer warp with hover label, click ripple and theme-reactive guide lines; original tile artwork set in `assets/images/hero/tiles/`
+- Vendored Three.js (MIT) under `assets/vendor/` for the hero scene
+
 ### Changed
 
 - Site reduced to a single page: hero presentation, games catalog and footer; in-page anchor navigation only

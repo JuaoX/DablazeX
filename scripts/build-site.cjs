@@ -60,7 +60,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="stylesheet" href="/assets/css/design-system.css"/>
-<link rel="stylesheet" href="/assets/css/jdablazex.css?v=6"/>
+<link rel="stylesheet" href="/assets/css/jdablazex.css?v=7"/>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('jd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-rm','');}catch(e){}</script>
 </head>
 <body>
@@ -105,13 +105,14 @@ const html = `<!DOCTYPE html>
     <div class="relative flex flex-col" style="min-height:calc(100svh - 3rem)">
       <div class="jd-hero-stage" data-hero-stage aria-hidden="true">
         <canvas class="jd-hero-canvas" data-hero-canvas></canvas>
+        <p data-hero-label class="hud-label pointer-events-none absolute top-1/2 left-1/2 z-10 bg-invert-bg px-2 py-1 font-bold whitespace-nowrap text-invert-fg opacity-0">EM BREVE</p>
       </div>
       <div class="jd-hero pointer-events-none relative z-40 mx-auto flex w-full max-w-[1280px] flex-1 flex-col items-center justify-center px-6 py-36 md:px-10 md:py-10">
-        <div class="relative flex w-full max-w-2xl flex-col items-center text-center">
-          <div aria-hidden="true" class="absolute" style="inset: -88px -128px; background: radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent)"></div>
-          <h1 data-reveal="true" class="relative font-display font-medium text-ink-strong" style="font-size:clamp(36px,5.5vw,56px);line-height:1.06;letter-spacing:-.03em;max-width:36rem;margin-inline:auto;text-wrap:balance">Uma nova forma de viver de lives</h1>
-          <p data-reveal="true" class="relative text-lg leading-relaxed text-muted" style="margin-top:20px;max-width:36rem">Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa.</p>
-          <div data-reveal="true" class="jd-hero-cta-row pointer-events-auto relative flex w-full justify-center" style="margin-top:32px">
+        <div data-reveal-group class="relative flex w-full max-w-2xl flex-col items-center text-center">
+          <div aria-hidden="true" data-hero-scrim class="absolute" style="inset:-88px -128px;background:radial-gradient(closest-side, color-mix(in srgb, var(--bg) 78%, transparent), transparent);opacity:0"></div>
+          <h1 data-reveal="true" class="relative font-display font-medium text-ink-strong" style="font-size:clamp(36px,5.5vw,56px);line-height:1.06;letter-spacing:-.03em;max-width:36rem;margin-inline:auto;text-wrap:balance;--rd:0ms">Uma nova forma de viver de lives</h1>
+          <p data-reveal="true" class="relative text-lg leading-relaxed text-muted" style="margin-top:20px;max-width:36rem;--rd:80ms">Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa.</p>
+          <div data-reveal="true" class="jd-hero-cta-row pointer-events-auto relative flex w-full justify-center" style="margin-top:32px;--rd:160ms">
             <a href="#catalogo" data-cta class="jd-btn jd-btn-primary jd-hero-cta">${gridIco}Ver Catálogo</a>
           </div>
         </div>
@@ -161,6 +162,7 @@ const html = `<!DOCTYPE html>
   </div>
 </footer>
 <script src="/assets/js/site.js" defer></script>
+<script type="module" src="/assets/js/hero-galaxy.js"></script>
 </body>
 </html>
 `;

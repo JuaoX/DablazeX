@@ -36,9 +36,10 @@ Coming soon — a new game is on the way. The catalog section on the home page i
 ```text
 index.html          # the whole site: hero (#inicio) + catalog (#catalogo) + footer
 assets/css/         design-system.css · jdablazex.css
-assets/js/          site.js
+assets/js/          site.js (intro, theme, nav, reveals) + hero-galaxy.js (WebGL hero scene)
+assets/images/hero/ original floating tile artwork (SVG) for the hero scene
+assets/vendor/      vendored Three.js used by the hero scene (+ license)
 assets/fonts/       self-hosted variable fonts
-assets/images/apps/ <slug>/hero.png + icon.png (per game, added with each release)
 assets/logo/        brand assets (see docs/BRAND.md)
 scripts/            build-site.cjs · verify-links.cjs · generate-sitemap.cjs
 ```

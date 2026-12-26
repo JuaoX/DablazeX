@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<clipPath id="c"><rect width="512" height="512" rx="96"/></clipPath>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc44d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+<radialGradient id="r" cx=".28" cy=".18" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="#000" flood-opacity=".28"/></filter>
+</defs>
+<g clip-path="url(#c)">
+<rect width="512" height="512" fill="url(#g)"/>
+<rect width="512" height="512" fill="url(#r)"/>
+<circle cx="414" cy="82" r="180" fill="#fff" opacity=".14"/>
+<circle cx="84" cy="446" r="150" fill="#000" opacity=".14"/>
+<circle cx="440" cy="398" r="74" fill="#fff" opacity=".08"/>
+<path d="M0 340 512 160v72L0 412Z" fill="#fff" opacity=".07"/>
+
+    <g filter="url(#sh)"><circle cx="256" cy="270" r="140" fill="#ffffff"/></g><path d="M256 270L256.0 130.0A140 140 0 0 1 377.2 200.0Z" fill="#ff9d1c"></path><path d="M256 270L377.2 340.0A140 140 0 0 1 256.0 410.0Z" fill="#ff9d1c"></path><path d="M256 270L134.8 340.0A140 140 0 0 1 134.8 200.0Z" fill="#ff9d1c"></path>
+    <circle cx="256" cy="270" r="38" fill="#ffffff"/><circle cx="256" cy="270" r="13" fill="#ff8a00"/>
+    <path d="M256 86l30 54h-60z" fill="#fff" filter="url(#sh)"/>
+<rect x="5" y="5" width="502" height="502" rx="92" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5"/>
+</g>
+</svg>
