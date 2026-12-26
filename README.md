@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/dablazex-logo.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo/dablazex-logo-black.png">
-    <img alt="DablazeX" src="assets/logo/dablazex-logo.png" height="64">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/dablazex-logo-v2.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo/dablazex-logo-black-v2.png">
+    <img alt="DablazeX" src="assets/logo/dablazex-logo-v2.png" height="64">
   </picture>
 </p>
 

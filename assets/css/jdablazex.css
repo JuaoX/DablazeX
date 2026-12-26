@@ -156,7 +156,7 @@ html.intro-ff #site-nav > div.flex > *.is-revealed {
 }
 .jd-navlogo img { height: 24px; width: auto; max-width: none; }
 .jd-navlogo { padding-left: 18px; padding-right: 18px; }
-.jd-navlogo .jd-navlogo-stack { position: relative; flex: none; display: block; height: 24px; aspect-ratio: 1080 / 139; }
+.jd-navlogo .jd-navlogo-stack { position: relative; flex: none; display: block; height: 24px; aspect-ratio: 948 / 139; }
 .jd-navlogo .jd-navlogo-stack img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .jd-navlogo .jd-navbar-mark { filter: brightness(0.68) saturate(1.4) contrast(1.05); }
 :root[data-theme="dark"] .jd-navlogo .jd-navbar-mark { filter: none; }
@@ -344,7 +344,7 @@ html.intro-ff .jd-hero [data-reveal].is-revealed {
 
 /* Footer lockup: official logo (gradient JD + themed wordmark + gradient X) */
 .jd-foot-lock { display: flex; align-items: center; }
-.jd-foot-stack { position: relative; flex: none; display: block; height: 26px; aspect-ratio: 1080 / 139; }
+.jd-foot-stack { position: relative; flex: none; display: block; height: 26px; aspect-ratio: 948 / 139; }
 .jd-foot-stack img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 
 /* --------------------------------------------------------------------------

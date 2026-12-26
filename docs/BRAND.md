@@ -4,8 +4,8 @@ The official artwork ships in `assets/logo/`. Source: the white JD monogram mark
 
 | File | Usage |
 |------|-------|
-| `dablazex-mark.png` | JD monogram + wordmark lockup, navbar (dark) |
-| `dablazex-word.png` | Wordmark only, white on transparent (dark backgrounds) |
+| `dablazex-mark-v2.png` | JD monogram + wordmark lockup, navbar (dark) |
+| `dablazex-word-v2.png` | Wordmark only, white on transparent (dark backgrounds) |
 | `jd-monogram.png` | JD monogram mark, standalone |
 | `jd-tile-512.png` · `jd-tile-256.png` · `jd-tile-192.png` | App tile icons (dark rounded tile + JD) |
 | `favicon-64.png` · `apple-touch-icon.png` · `og-tile.png` | Favicon, iOS icon, social share card |
