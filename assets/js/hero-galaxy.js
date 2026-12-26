@@ -3,9 +3,13 @@
 import * as THREE from '../vendor/three.module.min.js';
 
 const TILE_COUNT = 18;
-const TILE_URLS = Array.from(
-  { length: TILE_COUNT },
-  (_, i) => `/assets/images/hero/tiles/tile-${String(i + 1).padStart(2, '0')}.svg`
+/* Seca Mar (official logo) takes every other slot so the game stays constantly
+   present in the rotation; the fictional tiles fill the remaining slots. */
+const SECA_TILES = ['/assets/images/hero/tiles/seca-mar.svg', '/assets/images/hero/tiles/seca-mar-alt.svg'];
+const TILE_URLS = Array.from({ length: TILE_COUNT }, (_, i) =>
+  i % 2 === 0
+    ? SECA_TILES[(i / 2) % SECA_TILES.length]
+    : `/assets/images/hero/tiles/tile-${String(i + 1).padStart(2, '0')}.svg`
 );
 const LABEL_TEXT = 'EM BREVE';
 
