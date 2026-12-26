@@ -60,7 +60,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="stylesheet" href="/assets/css/design-system.css"/>
-<link rel="stylesheet" href="/assets/css/jdablazex.css?v=14"/>
+<link rel="stylesheet" href="/assets/css/jdablazex.css?v=15"/>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('jd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-rm','');}catch(e){}</script>
 </head>
 <body>
