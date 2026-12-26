@@ -11,7 +11,7 @@
 
 Please **do not** open a public GitHub issue for security problems.
 
-Report privately by e-mailing **contato@jdablazex.com.br** with:
+Report privately to the maintainers with:
 
 - A description of the vulnerability and its impact
 - Steps to reproduce (URLs, screenshots or a proof of concept)

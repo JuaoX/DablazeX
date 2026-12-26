@@ -4,11 +4,11 @@
 
 ## Type of change
 
-- [ ] `feat` — new feature/page
-- [ ] `fix` — bug fix
-- [ ] `docs` — documentation only
-- [ ] `chore`/`ci` — tooling or configuration
-- [ ] `refactor`/`style`/`perf` — no behavior change
+- [ ] `feat`: new feature/page
+- [ ] `fix`: bug fix
+- [ ] `docs`: documentation only
+- [ ] `chore`/`ci`: tooling or configuration
+- [ ] `refactor`/`style`/`perf`: no behavior change
 
 ## Checklist
 

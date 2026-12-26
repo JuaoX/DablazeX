@@ -20,4 +20,4 @@ Other approaches you've thought about.
 
 ## Additional context
 
-Mockups, references, links — anything that helps.
+Mockups, references, links, anything that helps.
