@@ -141,7 +141,7 @@ const html = `<!DOCTYPE html>
   <div style="max-width:1280px;margin-inline:auto;border-inline:1px solid var(--line)" class="relative">
     <div class="jd-foot-grid">
       <div>
-        <div class="jd-foot-lock"><img src="/assets/logo/jd-monogram.png" alt=""/><b>J. DablazeX</b></div>
+        <div class="jd-foot-lock"><span class="jd-foot-stack" aria-hidden="true"><img class="jd-navbar-mark" src="/assets/logo/jd-navbar-mark.png" alt=""/><img class="themed-logo" src="/assets/logo/jd-navbar-word.png" alt=""/></span><span class="sr-only">J. DablazeX</span></div>
         <p style="margin-top:16px;max-width:320px;color:var(--muted);line-height:1.6">Jogos interativos para o TikTok. Seu público comenta, curte e presenteia.</p>
         <a class="jd-link-u" href="mailto:contato@jdablazex.com.br" style="display:inline-block;margin-top:14px">contato@jdablazex.com.br</a>
       </div>

@@ -339,10 +339,10 @@ html.intro-ff .jd-hero [data-reveal].is-revealed {
   color: var(--app-ink, var(--accent-ink));
 }
 
-/* Footer lockup */
-.jd-foot-lock { display: flex; align-items: center; gap: 10px; }
-.jd-foot-lock img { height: 26px; width: auto; }
-.jd-foot-lock b { font-family: var(--font-display); font-weight: 750; font-stretch: 118%; letter-spacing: -0.02em; font-size: 22px; line-height: 1; color: var(--ink-strong); white-space: nowrap; }
+/* Footer lockup: official logo (gradient JD + themed wordmark + gradient X) */
+.jd-foot-lock { display: flex; align-items: center; }
+.jd-foot-stack { position: relative; flex: none; display: block; height: 26px; aspect-ratio: 1080 / 139; }
+.jd-foot-stack img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 
 /* --------------------------------------------------------------------------
    Catalog / principles / footer grids + small controls (generator layer)
@@ -405,11 +405,11 @@ html { scroll-behavior: smooth; }
 /* Lineup card media zoom + misc generator helpers */
 
 
-/* Footer monogram: deepen blue tones in light theme only */
-.jd-foot-lock img { filter: brightness(0.68) saturate(1.4) contrast(1.05) drop-shadow(0 1px 8px rgba(20, 90, 120, 0.35)); }
-:root[data-theme="dark"] .jd-foot-lock img { filter: drop-shadow(0 1px 8px rgba(20, 90, 120, 0.35)); }
+/* Footer lockup mark: deepen blue tones in light theme only (same as navbar) */
+.jd-foot-lock .jd-navbar-mark { filter: brightness(0.68) saturate(1.4) contrast(1.05); }
+:root[data-theme="dark"] .jd-foot-lock .jd-navbar-mark { filter: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .jd-foot-lock img { filter: drop-shadow(0 1px 8px rgba(20, 90, 120, 0.35)); }
+  :root:not([data-theme="light"]) .jd-foot-lock .jd-navbar-mark { filter: none; }
 }
 
 /* Hero CTA (Download-Launcher style: tall, wide, bold mono) */
