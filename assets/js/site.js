@@ -1,4 +1,4 @@
-/* J. DablazeX — single-page interactions: theme, intro choreography, reveals, mobile nav, snow. */
+/* J. DablazeX: single-page interactions: theme, intro choreography, reveals, mobile nav, snow. */
 (function () {
   'use strict';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-rm');

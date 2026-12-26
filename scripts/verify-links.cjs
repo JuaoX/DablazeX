@@ -151,4 +151,4 @@ if (broken.length || issues.length) {
   console.log('FAILED');
   process.exit(1);
 }
-console.log('DONE — OK');
+console.log('DONE OK');

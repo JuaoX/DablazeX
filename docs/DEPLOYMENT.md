@@ -1,12 +1,12 @@
-# Deployment — Cloudflare Pages
+# Deployment: Cloudflare Pages
 
 Production is hosted for free on **Cloudflare Pages** and published at:
 
 > **https://jdablazex.com** (Pages subdomain: **https://jdablazex.pages.dev**)
 
-The Pages project name is `jdablazex` — the `jdablazex.pages.dev` subdomain is derived from it, so the project must be created with exactly that name (see step 2).
+The Pages project name is `jdablazex`, the `jdablazex.pages.dev` subdomain is derived from it, so the project must be created with exactly that name (see step 2).
 
-## Option A — Git integration (recommended, zero secrets)
+## Option A: Git integration (recommended, zero secrets)
 
 1. Push this repository to GitHub (`main` branch).
 2. In the Cloudflare dashboard (<https://dash.cloudflare.com> → *Workers & Pages* → *Create* → *Pages* → *Connect to Git*), sign in **with GitHub** using the same account that owns this repository and authorize the `jdablazex` repo.
@@ -23,7 +23,7 @@ The Pages project name is `jdablazex` — the `jdablazex.pages.dev` subdomain is
 4. Deploy. Every push to `main` becomes a production deployment; branches/PRs get preview subdomains (`<branch>.jdablazex.pages.dev`).
 5. Verify `https://jdablazex.com` returns 200 and the hero, games, pricing and studio pages render in light and dark themes.
 
-## Option B — Wrangler CLI (same project, manual deploys)
+## Option B: Wrangler CLI (same project, manual deploys)
 
 ```bash
 npx wrangler login            # one-time, same Cloudflare account

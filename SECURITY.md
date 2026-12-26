@@ -21,6 +21,6 @@ We aim to acknowledge reports within **72 hours** and to ship a fix before any p
 
 ## Scope notes
 
-- The site is static HTML/CSS/JS hosted on Cloudflare Pages — there is no server-side database or user account system.
+- The site is static HTML/CSS/JS hosted on Cloudflare Pages, there is no server-side database or user account system.
 - The checkout modal is demonstrative; real payments must only be wired through a PCI-compliant provider, never by handling card data in this front-end.
 - Brand assets in `assets/logo/` are trademarks of J. DablazeX (see `LICENSE`).
