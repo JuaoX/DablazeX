@@ -419,6 +419,6 @@ html { scroll-behavior: smooth; }
 .jd-hero-cta { height: 52px; padding-inline: 44px; font-size: 13px; gap: 12px; }
 
 /* TikTok logo inline in the hero description (transparent background) */
-.jd-tiktok-logo { display: inline-block; height: 1.32em; vertical-align: -0.3em; margin: 0 .06em; white-space: nowrap; color: var(--ink-strong); }
+.jd-tiktok-logo { display: inline-block; height: 1.55em; vertical-align: -0.3em; margin: 0 .06em; white-space: nowrap; color: var(--ink-strong); }
 .jd-tiktok-logo svg { display: block; height: 100%; width: auto; }
 .jd-tiktok-logo text { font-family: var(--font-sans); }
