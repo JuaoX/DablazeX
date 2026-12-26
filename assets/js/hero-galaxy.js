@@ -897,9 +897,27 @@ function init(stage) {
         eu[cards[aCard].clip] = -1;
         ed[aCard] = 0;
       } else if (!owns && eligible) {
+        /* Keep Seca Mar tiles spread out: only hand out the game tile when no
+           other Seca Mar tile is already near this card; otherwise prefer a
+           fictional tile (falling back to any free tile if needed). */
+        let nearestSeca = Infinity;
+        for (let k = 0; k < cards.length; k++) {
+          if (k === aCard || V[k] >= activeCount || eu[cards[k].clip] !== k) continue;
+          if (!TILE_URLS[cards[k].clip].includes('seca-mar')) continue;
+          const ox = cs * Z[2 * k] - sn * Z[2 * k + 1];
+          const oy = sn * Z[2 * k] + cs * Z[2 * k + 1];
+          const dSeca = Math.hypot(sx - ox, sy - oy);
+          if (dSeca < nearestSeca) nearestSeca = dSeca;
+        }
+        const secaGap = Math.max(150, Math.min(300, Math.min(width, height) * 0.34));
+        const wantSeca = nearestSeca > secaGap;
         let free = -1;
-        for (let t = 0; t < TILE_COUNT; t++) {
-          if (eu[t] < 0 && (free < 0 || ep[t] < ep[free])) free = t;
+        for (let pass = 0; pass < 2 && free < 0; pass++) {
+          for (let t = 0; t < TILE_COUNT; t++) {
+            const isSeca = TILE_URLS[t].includes('seca-mar');
+            if (pass === 0 && isSeca !== wantSeca) continue;
+            if (eu[t] < 0 && (free < 0 || ep[t] < ep[free])) free = t;
+          }
         }
         if (free >= 0) {
           eu[free] = aCard;
