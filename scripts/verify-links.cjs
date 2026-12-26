@@ -84,7 +84,7 @@ for (const file of files) {
   if (!html.includes('<main id="main">')) issues.push(`${name}: missing <main id="main">`);
   if (!html.includes('J. DablazeX')) issues.push(`${name}: missing brand`);
 
-  for (const bad of ['R$', 'aogoleiro', '[object Object]', '>undefined<', 'undefined</']) {
+  for (const bad of ['aogoleiro', '[object Object]', '>undefined<', 'undefined</']) {
     if (html.includes(bad)) issues.push(`${name}: contains "${bad}"`);
   }
 

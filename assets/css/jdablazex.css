@@ -357,6 +357,23 @@ html { scroll-behavior: smooth; }
 @media (min-width: 640px) { .jd-card-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .jd-card-grid { grid-template-columns: repeat(3, 1fr); } }
 
+/* Catalog game cards: compact, left to right, square corners */
+.jd-game-wrap { border-top: 1px solid var(--line); padding: 40px 24px 48px; }
+@media (min-width: 768px) { .jd-game-wrap { padding: 48px 40px 56px; } }
+.jd-game-grid { display: grid; grid-template-columns: minmax(0, 330px); justify-content: start; }
+.jd-game-card { border: 1px solid var(--line); background: var(--bg-raised); transition: transform .35s cubic-bezier(.22,.61,.36,1), border-color .35s ease, box-shadow .35s ease; }
+.jd-game-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: 0 18px 40px color-mix(in srgb, var(--ink) 12%, transparent); }
+.jd-game-media { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0A6B57, #053F52); border-bottom: 1px solid var(--line); overflow: hidden; }
+.jd-game-media img { width: 62%; height: auto; display: block; filter: drop-shadow(0 10px 22px rgba(0,0,0,.35)); transition: transform .5s cubic-bezier(.22,.61,.36,1); }
+.jd-game-card:hover .jd-game-media img { transform: scale(1.05); }
+.jd-game-body { padding: 20px; }
+.jd-game-title { font-family: var(--font-display); font-weight: 620; letter-spacing: -0.02em; font-size: 22px; line-height: 1.1; color: var(--ink-strong); margin: 0; }
+.jd-game-desc { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.jd-game-price { margin: 18px 0 16px; display: flex; flex-direction: column; gap: 2px; }
+.jd-price-old { font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; color: var(--faint); text-decoration: line-through; width: fit-content; }
+.jd-price-now { font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: -0.01em; color: var(--plan-ink, #0E9F6E); }
+.jd-buy-btn:disabled { opacity: .55; cursor: not-allowed; }
+
 .jd-principles-grid { display: grid; gap: 1px; background: var(--line); border-top: 1px solid var(--line); list-style: none; margin: 0; padding: 0; }
 @media (min-width: 768px) { .jd-principles-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1100px) { .jd-principles-grid { grid-template-columns: repeat(3, 1fr); } }

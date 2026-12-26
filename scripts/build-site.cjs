@@ -60,7 +60,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="stylesheet" href="/assets/css/design-system.css"/>
-<link rel="stylesheet" href="/assets/css/jdablazex.css?v=13"/>
+<link rel="stylesheet" href="/assets/css/jdablazex.css?v=14"/>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('jd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-rm','');}catch(e){}</script>
 </head>
 <body>
@@ -128,11 +128,24 @@ const html = `<!DOCTYPE html>
       <div class="jd-eyebrow">
         <div class="jd-eyebrow-inner">
           <p class="hud-label text-muted"><span class="text-faint">01</span><span aria-hidden="true" class="mx-2 text-faint">/</span>Catálogo</p>
-          <p class="hud-label hidden text-faint sm:block">Em breve</p>
+          <p class="hud-label hidden text-faint sm:block">1 jogo</p>
         </div>
       </div>
-      <div style="border-top:1px solid var(--line);padding:72px 24px;text-align:center">
-        <p data-reveal="true" class="hud-label" style="color:var(--faint)">Novo jogo em breve</p>
+      <div class="jd-game-wrap">
+        <div class="jd-game-grid">
+          <article class="jd-game-card plan-basic" data-reveal="true">
+            <div class="jd-game-media"><img src="/assets/images/games/seca-mar.png" alt="Seca Mar" width="512" height="512" loading="lazy" decoding="async"/></div>
+            <div class="jd-game-body">
+              <h3 class="jd-game-title">Seca Mar</h3>
+              <p class="jd-game-desc">Diversão ao vivo para suas lives.</p>
+              <p class="jd-game-price">
+                <s class="jd-price-old">R$ 119,90</s>
+                <span class="jd-price-now">R$ 98,90</span>
+              </p>
+              <button type="button" class="jd-btn jd-btn-primary jd-btn-plan jd-buy-btn" disabled aria-disabled="true">Comprar</button>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
