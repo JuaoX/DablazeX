@@ -12,6 +12,7 @@ const TILE_URLS = Array.from({ length: TILE_COUNT }, (_, i) =>
     : `/assets/images/hero/tiles/tile-${String(i + 1).padStart(2, '0')}.svg?v=2`
 );
 const LABEL_TEXT = 'EM BREVE';
+const SECA_LABEL_TEXT = 'Seca Mar';
 
 const TUNE = {
   layout: {
@@ -1107,7 +1108,7 @@ function init(stage) {
       stage.style.cursor = hoveredClip >= 0 ? 'pointer' : '';
       if (labelEl) {
         labelEl.style.opacity = hoveredClip >= 0 ? '1' : '0';
-        if (hoveredClip >= 0) labelEl.textContent = LABEL_TEXT;
+        if (hoveredClip >= 0) labelEl.textContent = TILE_URLS[hoveredClip].includes('seca-mar') ? SECA_LABEL_TEXT : LABEL_TEXT;
       }
     }
     if (labelEl && target >= 0) {

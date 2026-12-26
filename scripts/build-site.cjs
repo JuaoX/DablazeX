@@ -157,7 +157,7 @@ const html = `<!DOCTYPE html>
   </div>
 </footer>
 <script src="/assets/js/site.js?v=3" defer></script>
-<script type="module" src="/assets/js/hero-galaxy.js?v=2"></script>
+<script type="module" src="/assets/js/hero-galaxy.js?v=3"></script>
 </body>
 </html>
 `;
