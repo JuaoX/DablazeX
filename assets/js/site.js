@@ -134,6 +134,28 @@
     spyFromScroll();
   }
 
+  /* Headline light follows the pointer (hero only) */
+  var heroTitle = $('.jd-hero-title');
+  var heroSection = $('#inicio');
+  if (!RM && heroTitle && heroSection) {
+    var titleRaf = 0;
+    var titlePt = null;
+    heroSection.addEventListener('pointermove', function (e) {
+      titlePt = e;
+      if (titleRaf) return;
+      titleRaf = requestAnimationFrame(function () {
+        titleRaf = 0;
+        if (!titlePt) return;
+        var r = heroTitle.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = ((titlePt.clientX - r.left) / r.width) * 100;
+        var y = ((titlePt.clientY - r.top) / r.height) * 100;
+        heroTitle.style.setProperty('--mx', x.toFixed(1) + '%');
+        heroTitle.style.setProperty('--my', y.toFixed(1) + '%');
+      });
+    }, { passive: true });
+  }
+
   /* --------------------------------------------------------------------------
      Theme
      -------------------------------------------------------------------------- */

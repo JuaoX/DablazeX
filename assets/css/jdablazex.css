@@ -422,3 +422,23 @@ html { scroll-behavior: smooth; }
 .jd-tiktok-logo { display: inline-block; height: 1.55em; vertical-align: -0.3em; margin: 0 .06em; white-space: nowrap; color: var(--ink-strong); }
 .jd-tiktok-logo svg { display: block; height: 100%; width: auto; }
 .jd-tiktok-logo text { font-family: var(--font-sans); }
+
+/* Hero headline highlight: animated blue gradient + glow; light follows the pointer */
+.jd-hero-title { pointer-events: auto; }
+.jd-hero-title .jd-hl {
+  background-image:
+    radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 55%, transparent), transparent 65%),
+    linear-gradient(100deg, var(--ink-strong) 0%, color-mix(in srgb, var(--ink-strong) 55%, var(--accent)) 34%, var(--accent) 58%, color-mix(in srgb, var(--accent) 60%, #7cc4ff) 78%, var(--ink-strong) 100%);
+  background-size: 100% 100%, 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 16px color-mix(in srgb, var(--accent) 38%, transparent));
+  animation: jd-hl-sheen 8s ease-in-out infinite alternate;
+  transition: filter .35s ease;
+}
+@keyframes jd-hl-sheen { from { background-position: 0 0, 0% 0; } to { background-position: 0 0, 100% 0; } }
+.jd-hero-title:hover .jd-hl { filter: drop-shadow(0 0 28px color-mix(in srgb, var(--accent) 62%, transparent)); }
+@media (prefers-reduced-motion: reduce) {
+  .jd-hero-title .jd-hl { animation: none; }
+}
