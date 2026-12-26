@@ -85,6 +85,56 @@
   })();
 
   /* --------------------------------------------------------------------------
+     Scrollspy: the menu item matching the section in view stays highlighted
+     (inverted). Clicking a menu item activates it immediately; manual
+     scrolling (wheel/touch) hands control back to the scroll position.
+     -------------------------------------------------------------------------- */
+  var spySections = ['inicio', 'catalogo']
+    .map(function (id) { return document.getElementById(id); })
+    .filter(Boolean);
+  var spyLinks = $$('[data-spy-link]');
+  var spyLockUntil = 0;
+  function setActiveSpy(id) {
+    spyLinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function spyFromScroll() {
+    if (!spySections.length || Date.now() < spyLockUntil) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var focus = y + window.innerHeight * 0.5;
+    var current = spySections[0];
+    spySections.forEach(function (s) { if (s.offsetTop <= focus) current = s; });
+    if (current) setActiveSpy(current.id);
+  }
+  var spyRaf = 0;
+  function spySchedule() {
+    if (spyRaf) return;
+    spyRaf = requestAnimationFrame(function () { spyRaf = 0; spyFromScroll(); });
+  }
+  if (spySections.length && spyLinks.length) {
+    window.addEventListener('scroll', spySchedule, { passive: true });
+    window.addEventListener('resize', spySchedule);
+    window.addEventListener('load', spySchedule);
+    spyLinks.forEach(function (a) {
+      a.addEventListener('click', function () {
+        var id = (a.getAttribute('href') || '').slice(1);
+        if (!id) return;
+        setActiveSpy(id);
+        spyLockUntil = Date.now() + 900;
+        setTimeout(spyFromScroll, 950);
+      });
+    });
+    ['wheel', 'touchmove'].forEach(function (ev) {
+      window.addEventListener(ev, function () { spyLockUntil = 0; }, { passive: true });
+    });
+    spyFromScroll();
+  }
+
+  /* --------------------------------------------------------------------------
      Theme
      -------------------------------------------------------------------------- */
   var MOON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-moon h-4 w-4" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';

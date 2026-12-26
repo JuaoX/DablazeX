@@ -178,6 +178,9 @@ html.intro-ff #site-nav > div.flex > *.is-revealed {
 .mnav-row > span { display: inline-flex; align-items: center; padding: 2px 6px; }
 .mnav-row.is-active { color: var(--ink); }
 .mnav-row.is-active > span { background: var(--invert-bg); color: var(--invert-fg); }
+.jd-navlink > span { transition: background-color .15s linear, color .15s linear; }
+.jd-navlink.is-active { color: var(--ink); }
+.jd-navlink.is-active > span { background: var(--invert-bg); color: var(--invert-fg); }
 .mnav-row:hover > span { background: var(--invert-bg); color: var(--invert-fg); }
 .mnav-launch {
   display: flex; height: 48px; align-items: center; justify-content: center;

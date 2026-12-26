@@ -60,7 +60,7 @@ const html = `<!DOCTYPE html>
 <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"/>
 <link rel="manifest" href="/site.webmanifest"/>
 <link rel="stylesheet" href="/assets/css/design-system.css"/>
-<link rel="stylesheet" href="/assets/css/jdablazex.css?v=8"/>
+<link rel="stylesheet" href="/assets/css/jdablazex.css?v=9"/>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('jd-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.setAttribute('data-rm','');}catch(e){}</script>
 </head>
 <body>
@@ -74,8 +74,8 @@ const html = `<!DOCTYPE html>
       <a class="jd-navlogo flex items-center gap-2.5 border-r border-line px-4 hover:opacity-70 sm:px-5" href="#inicio" aria-label="J. DablazeX — Início"><span class="jd-navlogo-stack" aria-hidden="true"><img class="jd-navbar-mark" src="/assets/logo/jd-navbar-mark.png" alt=""/><img class="themed-logo" src="/assets/logo/jd-navbar-word.png" alt=""/></span></a>
       <nav aria-label="Menu principal" class="hidden min-w-0 items-stretch lg:flex">
         <ul class="flex h-full flex-wrap items-stretch">
-          <li class="flex items-stretch"><a href="#inicio" class="group flex h-full items-center px-3 hud-label whitespace-nowrap text-ink" aria-current="page"><span class="flex items-center gap-1.5 px-2 py-1 bg-invert-bg text-invert-fg">Início</span></a></li>
-          <li class="flex items-stretch"><a href="#catalogo" class="group flex h-full items-center px-3 hud-label whitespace-nowrap text-muted hover:text-ink"><span class="flex items-center gap-1.5 px-2 py-1 group-hover:bg-invert-bg group-hover:text-invert-fg">Catálogo de Jogos</span></a></li>
+          <li class="flex items-stretch"><a href="#inicio" data-spy-link class="jd-navlink group flex h-full items-center px-3 hud-label whitespace-nowrap text-muted hover:text-ink"><span class="flex items-center gap-1.5 px-2 py-1 group-hover:bg-invert-bg group-hover:text-invert-fg">Início</span></a></li>
+          <li class="flex items-stretch"><a href="#catalogo" data-spy-link class="jd-navlink group flex h-full items-center px-3 hud-label whitespace-nowrap text-muted hover:text-ink"><span class="flex items-center gap-1.5 px-2 py-1 group-hover:bg-invert-bg group-hover:text-invert-fg">Catálogo de Jogos</span></a></li>
         </ul>
       </nav>
     </div>
@@ -94,8 +94,8 @@ const html = `<!DOCTYPE html>
   </div>
   <div id="mobile-nav" hidden>
     <div class="mnav-inner">
-      <a class="mnav-row is-active" href="#inicio"><span>Início</span></a>
-      <a class="mnav-row" href="#catalogo"><span>Catálogo de Jogos</span></a>
+      <a class="mnav-row" data-spy-link href="#inicio"><span>Início</span></a>
+      <a class="mnav-row" data-spy-link href="#catalogo"><span>Catálogo de Jogos</span></a>
       <a class="mnav-launch" href="#catalogo">Ver Jogos</a>
     </div>
   </div>
@@ -161,7 +161,7 @@ const html = `<!DOCTYPE html>
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=2" defer></script>
 <script type="module" src="/assets/js/hero-galaxy.js"></script>
 </body>
 </html>
