@@ -1,4 +1,4 @@
-# Cloudflare Pages: J. DablazeX (free static hosting)
+# Cloudflare Pages: DablazeX (free static hosting)
 # Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
 name = "jdablazex"
 pages_build_output_dir = "."

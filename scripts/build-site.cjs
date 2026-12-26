@@ -1,4 +1,4 @@
-/* Builds the single-page J. DablazeX site (index.html): hero + catalog + footer.
+/* Builds the single-page DablazeX site (index.html): hero + catalog + footer.
    Run from the repository root: node scripts/build-site.cjs */
 const fs = require('fs');
 const path = require('path');
@@ -43,17 +43,17 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)"/>
 <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)"/>
-<title>J. DablazeX</title>
+<title>DablazeX</title>
 <meta name="description" content="Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa."/>
 <link rel="canonical" href="https://jdablazex.pages.dev/"/>
 <meta property="og:type" content="website"/>
-<meta property="og:site_name" content="J. DablazeX"/>
-<meta property="og:title" content="J. DablazeX: Uma nova forma de viver de lives"/>
+<meta property="og:site_name" content="DablazeX"/>
+<meta property="og:title" content="DablazeX: Uma nova forma de viver de lives"/>
 <meta property="og:description" content="Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa."/>
 <meta property="og:url" content="https://jdablazex.pages.dev/"/>
 <meta property="og:image" content="https://jdablazex.pages.dev/assets/logo/og-tile.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="J. DablazeX: Uma nova forma de viver de lives"/>
+<meta name="twitter:title" content="DablazeX: Uma nova forma de viver de lives"/>
 <meta name="twitter:description" content="Jogos interativos para o TikTok. Seu público comenta, curte e presenteia. Uma oportunidade de gerar renda sem sair de casa."/>
 <meta name="twitter:image" content="https://jdablazex.pages.dev/assets/logo/og-tile.png"/>
 <link rel="icon" type="image/png" href="/assets/logo/favicon-64.png"/>
@@ -71,7 +71,7 @@ const html = `<!DOCTYPE html>
 <nav id="site-nav" class="sticky top-0 left-0 z-50 w-full border-b border-line bg-bg/95 backdrop-blur-sm" aria-label="Principal">
   <div class="flex min-h-12 items-stretch justify-between">
     <div class="flex min-w-0 items-stretch">
-      <a class="jd-navlogo flex items-center gap-2.5 border-r border-line px-4 hover:opacity-70 sm:px-5" href="#inicio" aria-label="J. DablazeX: Início"><span class="jd-navlogo-stack" aria-hidden="true"><img class="jd-navbar-mark" src="/assets/logo/jd-navbar-mark.png" alt=""/><img class="themed-logo" src="/assets/logo/jd-navbar-word.png" alt=""/></span></a>
+      <a class="jd-navlogo flex items-center gap-2.5 border-r border-line px-4 hover:opacity-70 sm:px-5" href="#inicio" aria-label="DablazeX: Início"><span class="jd-navlogo-stack" aria-hidden="true"><img class="jd-navbar-mark" src="/assets/logo/dablazex-mark.png" alt=""/><img class="themed-logo" src="/assets/logo/dablazex-word.png" alt=""/></span></a>
       <nav aria-label="Menu principal" class="hidden min-w-0 items-stretch lg:flex">
         <ul class="flex h-full flex-wrap items-stretch">
           <li class="flex items-stretch"><a href="#inicio" data-spy-link class="jd-navlink group flex h-full items-center px-3 hud-label whitespace-nowrap text-muted hover:text-ink"><span class="flex items-center gap-1.5 px-2 py-1 group-hover:bg-invert-bg group-hover:text-invert-fg">Início</span></a></li>
@@ -154,7 +154,7 @@ const html = `<!DOCTYPE html>
   <div style="max-width:1280px;margin-inline:auto;border-inline:1px solid var(--line)" class="relative">
     <div class="jd-foot-grid">
       <div>
-        <div class="jd-foot-lock"><span class="jd-foot-stack" aria-hidden="true"><img class="jd-navbar-mark" src="/assets/logo/jd-navbar-mark.png" alt=""/><img class="themed-logo" src="/assets/logo/jd-navbar-word.png" alt=""/></span><span class="sr-only">J. DablazeX</span></div>
+        <div class="jd-foot-lock"><span class="jd-foot-stack" aria-hidden="true"><img class="jd-navbar-mark" src="/assets/logo/dablazex-mark.png" alt=""/><img class="themed-logo" src="/assets/logo/dablazex-word.png" alt=""/></span><span class="sr-only">DablazeX</span></div>
         <p style="margin-top:16px;max-width:320px;color:var(--muted);line-height:1.6">Jogos interativos para o TikTok. Seu público comenta, curte e presenteia.</p>
       </div>
       <nav aria-label="Navegação">
@@ -164,7 +164,7 @@ const html = `<!DOCTYPE html>
       </nav>
     </div>
     <div class="jd-foot-base">
-      <p class="hud-label" style="color:var(--faint)">© 2026 J. DablazeX</p>
+      <p class="hud-label" style="color:var(--faint)">© 2026 DablazeX</p>
       <p class="hud-label" style="color:var(--faint)">Feito para lives no TikTok</p>
     </div>
   </div>

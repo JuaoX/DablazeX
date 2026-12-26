@@ -1,12 +1,12 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/jd-navbar-logo.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo/jd-navbar-logo-black.png">
-    <img alt="J. DablazeX" src="assets/logo/jd-navbar-logo.png" height="64">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/dablazex-logo.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo/dablazex-logo-black.png">
+    <img alt="DablazeX" src="assets/logo/dablazex-logo.png" height="64">
   </picture>
 </p>
 
-<h1 align="center">J. DablazeX</h1>
+<h1 align="center">DablazeX</h1>
 
 <p align="center"><strong>A new way to make a living from livestreams.</strong><br>
 Interactive games for TikTok. Your audience comments, likes and sends gifts.</p>
@@ -28,7 +28,7 @@ Coming soon: a new game is on the way. The catalog section on the home page is r
 ## Preview
 
 <p align="center">
-  <img src="docs/images/hero-preview.png" alt="J. DablazeX homepage" width="920">
+  <img src="docs/images/hero-preview.png" alt="DablazeX homepage" width="920">
 </p>
 
 ## Structure
@@ -47,8 +47,8 @@ scripts/            build-site.cjs · verify-links.cjs · generate-sitemap.cjs
 ## Run locally
 
 ```bash
-git clone https://github.com/JuaoX/jdablazex.git
-cd jdablazex
+git clone https://github.com/JuaoX/DablazeX.git
+cd DablazeX
 npx serve .        # absolute paths (/assets/...): serve over HTTP, do not open the file directly
 node scripts/build-site.cjs      # regenerate index.html
 node scripts/verify-links.cjs    # CI check
@@ -64,4 +64,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md): Conventional Commits, branches `<type>/<
 
 ## License
 
-[MIT](LICENSE) © 2026 J. DablazeX. Brand artwork in `assets/logo/` is a J. DablazeX trademark.
+[MIT](LICENSE) © 2026 DablazeX. Brand artwork in `assets/logo/` is a DablazeX trademark.

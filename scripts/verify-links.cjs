@@ -1,4 +1,4 @@
-/* Validate internal links, assets, anchors and basic page metadata for the J. DablazeX static site. */
+/* Validate internal links, assets, anchors and basic page metadata for the DablazeX static site. */
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -82,7 +82,7 @@ for (const file of files) {
   if (!html.includes('jdablazex.css') || !html.includes('design-system.css')) issues.push(`${name}: missing stylesheet`);
   if (!html.includes('jd-theme')) issues.push(`${name}: missing theme bootstrap`);
   if (!html.includes('<main id="main">')) issues.push(`${name}: missing <main id="main">`);
-  if (!html.includes('J. DablazeX')) issues.push(`${name}: missing brand`);
+  if (!html.includes('DablazeX')) issues.push(`${name}: missing brand`);
 
   for (const bad of ['aogoleiro', '[object Object]', '>undefined<', 'undefined</']) {
     if (html.includes(bad)) issues.push(`${name}: contains "${bad}"`);

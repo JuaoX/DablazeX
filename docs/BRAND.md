@@ -4,15 +4,15 @@ The official artwork ships in `assets/logo/`. Source: the white JD monogram mark
 
 | File | Usage |
 |------|-------|
-| `jd-navbar-mark.png` | JD monogram mark, navbar (dark) |
-| `jd-navbar-word.png` | JD monogram + wordmark lockup, white on transparent (dark backgrounds) |
+| `dablazex-mark.png` | JD monogram + wordmark lockup, navbar (dark) |
+| `dablazex-word.png` | Wordmark only, white on transparent (dark backgrounds) |
 | `jd-monogram.png` | JD monogram mark, standalone |
 | `jd-tile-512.png` · `jd-tile-256.png` · `jd-tile-192.png` | App tile icons (dark rounded tile + JD) |
 | `favicon-64.png` · `apple-touch-icon.png` · `og-tile.png` | Favicon, iOS icon, social share card |
 
 ## Naming
 
-- **J. DablazeX**: space after `J.`, capital `J` and `D`, capital `X`.
+- **DablazeX**: capital `D` and `X`, no dot or space before it.
 - **Live Studio**: two words, capital `L` and `S`.
 - Game names are one word with a capital `X`: BeatX, GiftX, SpinX, QuizX, BattleX, RaceX, TapX, GoalX, EmojiX, FlipX, SmashX, DuelX, LuckyX, ArenaX, MazeX, DropX, WordX, Live Anything.
 

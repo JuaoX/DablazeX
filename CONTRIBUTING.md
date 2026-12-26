@@ -1,6 +1,6 @@
-# Contributing to J. DablazeX
+# Contributing to DablazeX
 
-Thank you for helping improve J. DablazeX. This document follows the conventions used by professional open-source projects worldwide.
+Thank you for helping improve DablazeX. This document follows the conventions used by professional open-source projects worldwide.
 
 ## Ground rules
 

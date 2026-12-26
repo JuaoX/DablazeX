@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Site reduced to a single page: hero presentation, games catalog and footer; in-page anchor navigation only
 - Larger top-menu type and buttons; hero keeps a single catalog CTA
 - Repository pages, folders and metadata standardized in English
+- Brand shortened to DablazeX across the site, logo artwork and repository metadata
 
 ### Removed
 
@@ -61,10 +62,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Editorial static website for J. DablazeX with home, catalog, live, pricing, downloads, guides and support pages
+- Editorial static website for DablazeX with home, catalog, live, pricing, downloads, guides and support pages
 - 18 interactive TikTok LIVE games, each with generated icon/cover artwork and a dedicated detail page (`games/<game>.html`)
 - Physics-based hero: canvas particles, orbiting game icons with hover tips and a letter-by-letter wordmark intro using the clean JD monogram
-- Monochrome navbar lockup (`assets/logo/jd-navbar-logo.png`) replacing the legacy distressed logo; clean no-text monogram (`jd-monogram-white.png`) as the default brand mark
+- Monochrome navbar lockup (`assets/logo/dablazex-logo.png`) replacing the legacy distressed logo; clean no-text monogram (`jd-monogram-white.png`) as the default brand mark
 - Dark/light theme toggle persisted in `localStorage`, right-edge draggable ruler rail with section labels, edge blur and gutter snowfall (reduced-motion aware)
 - Catalog category filters and live search, monthly/yearly pricing toggle, FAQ accordion, tutorial modal and Pix purchase modal
 - SEO/social set: Open Graph image, `sitemap.xml`, `robots.txt`, `site.webmanifest`, styled `404.html`

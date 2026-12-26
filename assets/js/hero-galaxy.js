@@ -1,4 +1,4 @@
-/* J. DablazeX hero galaxy: floating rounded tiles on a rolling spiral conveyor.
+/* DablazeX hero galaxy: floating rounded tiles on a rolling spiral conveyor.
    Rendered with Three.js; reacts to pointer, scroll, theme and the shared intro clock. */
 import * as THREE from '../vendor/three.module.min.js';
 
