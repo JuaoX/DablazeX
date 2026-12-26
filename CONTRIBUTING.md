@@ -4,11 +4,11 @@ Thank you for helping improve J. DablazeX. This document follows the conventions
 
 ## Ground rules
 
-1. Be respectful — see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+1. Be respectful: see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 2. Keep changes focused: one concern per pull request.
 3. The site content is **English**; code, file names, commits and docs are **English** too.
 4. Never commit secrets, API tokens or `.env*` files (see `.gitignore`).
-5. Run `node scripts/verify-links.cjs` before opening a PR — CI runs the same check.
+5. Run `node scripts/verify-links.cjs` before opening a PR. CI runs the same check.
 
 ## Workflow
 
@@ -17,7 +17,7 @@ git checkout main
 git pull
 git checkout -b feat/quizx-ranking   # branch naming below
 # ...make your changes...
-node scripts/site/gen-home.cjs        # regenerate the pages you touched (see README)
+node scripts/build-site.cjs            # regenerate index.html
 node scripts/generate-sitemap.cjs
 node scripts/verify-links.cjs
 git add -A
@@ -46,7 +46,7 @@ Examples: `feat/catalog-filters`, `fix/hero-orbit-overlap`, `docs/cloudflare-run
 
 Long-lived branches: `main` (production, deployed to Cloudflare Pages) only. Delete topic branches after merge.
 
-## Commit messages — Conventional Commits
+## Commit messages: Conventional Commits
 
 Format: `<type>(<optional scope>): <imperative description>`
 
@@ -69,7 +69,7 @@ docs(readme): add deployment and brand sections
 chore(ci): validate internal links on every push
 ```
 
-Avoid: `fix bug`, `update`, `ajustando coisa` — vague messages will be asked to be rewritten.
+Avoid: `fix bug`, `update`, `ajustando coisa`, vague messages will be asked to be rewritten.
 
 ## Pull request checklist
 
@@ -81,4 +81,4 @@ Avoid: `fix bug`, `update`, `ajustando coisa` — vague messages will be asked t
 
 ## Reporting issues
 
-Use the issue templates under `.github/ISSUE_TEMPLATE/`. For security vulnerabilities, follow [SECURITY.md](SECURITY.md) — never open a public issue.
+Use the issue templates under `.github/ISSUE_TEMPLATE/`. For security vulnerabilities, follow [SECURITY.md](SECURITY.md). Never open a public issue.

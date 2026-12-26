@@ -9,7 +9,7 @@
 <h1 align="center">J. DablazeX</h1>
 
 <p align="center"><strong>A new way to make a living from livestreams.</strong><br>
-Interactive games for TikTok — your audience comments, likes and sends gifts.</p>
+Interactive games for TikTok. Your audience comments, likes and sends gifts.</p>
 
 <p align="center">
   <a href="https://jdablazex.pages.dev"><img src="https://img.shields.io/website?url=https%3A%2F%2Fjdablazex.pages.dev&label=jdablazex.pages.dev&logo=cloudflare&logoColor=white&color=brightgreen" alt="Live site"></a>
@@ -23,7 +23,7 @@ One page: presentation + games catalog + footer. In-page navigation only (the sc
 
 ## Games
 
-Coming soon — a new game is on the way. The catalog section on the home page is ready for it (`GAMES` in `scripts/build-site.cjs`).
+Coming soon: a new game is on the way. The catalog section on the home page is ready for it (`GAMES` in `scripts/build-site.cjs`).
 
 ## Preview
 
@@ -49,21 +49,19 @@ scripts/            build-site.cjs · verify-links.cjs · generate-sitemap.cjs
 ```bash
 git clone https://github.com/JuaoX/jdablazex.git
 cd jdablazex
-npx serve .        # absolute paths (/assets/...) — serve over HTTP, do not open the file directly
+npx serve .        # absolute paths (/assets/...): serve over HTTP, do not open the file directly
 node scripts/build-site.cjs      # regenerate index.html
 node scripts/verify-links.cjs    # CI check
 ```
 
 ## Deploy
 
-Cloudflare Pages (`jdablazex` project → jdablazex.pages.dev), connected to `main` — push = production deploy. Legacy URLs redirect to `/` (see `_redirects`). Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Cloudflare Pages (`jdablazex` project → jdablazex.pages.dev), connected to `main`, push = production deploy. Legacy URLs redirect to `/` (see `_redirects`). Details: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) — Conventional Commits, branches `<type>/<description>`, PRs to `main`. Security: [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md): Conventional Commits, branches `<type>/<description>`, PRs to `main`. Security: [SECURITY.md](SECURITY.md).
 
 ## License
 
 [MIT](LICENSE) © 2026 J. DablazeX. Brand artwork in `assets/logo/` is a J. DablazeX trademark.
-
-**Contact:** contato@jdablazex.com.br

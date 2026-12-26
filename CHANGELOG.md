@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pricing, downloads, guides, support, studio, news, wiki, FAQ and press-kit routes
 - TikTok outbound links, right rail ruler, section labels and purchase modal
 - All current catalog games and their artwork (new game coming soon); hero orbit icons removed
+- Fictional contact details (email addresses and Discord) that do not exist yet, from the site footer, README and legacy text
+- Legacy multi-page generators under `scripts/site/` (unused since the single-page rebuild)
 
 ### Planned
 
@@ -46,7 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- All copy translated and rewritten in English with `hello@jdablazex.com`, Discord `discord.gg/jdablazex`, GitHub `github.com/jdablazex` and `@jdablazex` socials
+- All copy translated and rewritten in English
 - Assets served from absolute root paths; light/dark theme bootstrap inline in every page
 - `sitemap.xml`, `robots.txt`, `_redirects`, `_headers`, `site.webmanifest` and `wrangler.toml` updated for the new routes and `jdablazex.com`
 - `scripts/verify-links.cjs` and CI validate the new routes, assets, anchors, IDs and metadata

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   J. DablazeX — site layer on top of the compiled design system (site.css)
+   J. DablazeX: site layer on top of the compiled design system (site.css)
    ========================================================================== */
 
 :root {
@@ -365,7 +365,7 @@ html { scroll-behavior: smooth; }
 
 .jd-foot-grid { display: grid; gap: 36px; padding: 44px 24px 32px; }
 @media (min-width: 768px) { .jd-foot-grid { grid-template-columns: 1.3fr 1fr; padding-inline: 40px; } }
-@media (min-width: 1100px) { .jd-foot-grid { grid-template-columns: 1.5fr .7fr 1fr .7fr; } }
+@media (min-width: 1100px) { .jd-foot-grid { grid-template-columns: 1.5fr 1fr; } }
 .jd-foot-grid nav a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; font-size: 14px; line-height: 1.5; transition: color .12s linear; }
 .jd-foot-grid nav a:hover { color: var(--ink-strong); }
 .jd-foot-grid nav p { margin-bottom: 10px; }
